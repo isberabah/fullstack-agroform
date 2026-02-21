@@ -1,0 +1,198 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TypeCredits {
+  RFIG
+  ETTAHADI
+}
+
+enum CategorieCredits {
+  CAMPAGNE
+  FEDERATIF
+  MECANISATION
+  IRRIGATION
+}
+
+enum TypeDemandeur {
+  PHYSIQUE
+  MORALE
+}
+
+enum Role {
+  SUPPER_ADMIN
+  AGENT_BADR
+  AGENT_DSA
+  COMMISSION_WILAYA
+  COMMISSION_NATIONALE
+  MINISTERE_AGRICULTURE
+  ADMIN
+  USER
+  DEMANDEUR
+}
+
+enum StatutDemande {
+  BROUILLON
+  SOUMIS
+  EN_REVISION
+  APPROUVE_MINISTERE
+  EN_ETUDE_BANQUE
+  ACCORDE
+  REJETE
+}
+
+// ==========================================
+// 1. AUTHENTIFICATION & UTILISATEURS
+// ==========================================
+
+model User {
+  id            String    @id
+  name          String
+  email         String
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          Role      @default(USER) // DEMANDEUR, AGENT_DSA, AGENT_BANQUE_BADR, ADMIN
+  typeRole      Role      @default(DEMANDEUR) // Rôle spécifique pour les demandeurs
+  wilaya        String // Code wilaya (ex: "14", "31")
+  nin           String // Numéro d'Identification National
+  telephone     String
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  demandes      Demande[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+// ==========================================
+// 2. CŒUR MÉTIER : CRÉDIT AGRICOLE
+// ==========================================
+
+model Demande {
+  id        String @id @default(cuid())
+  reference String @unique // ex: MADR-14-2026-0001
+
+  // Classification
+  typeCredit      String // "RFIG" ou "ETTAHADI"
+  categorieCredit String // ex: "CAMPAGNE", "CREATION"
+  sousDomaine     String // ex: "CEREALICULTURE", "IRRIGATION"
+
+  // Financier
+  montantDemande   Float
+  montantAccorde   Float? // Rempli par l'Agent BADR
+  dureeMois        Int
+  dateDecaissement DateTime? // Défini par l'Agent BADR (déclenche le crédit)
+
+  // Profil & Éligibilité
+  typeDemandeur  String // "PHYSIQUE" ou "MORALE"
+  numCarteFellah String? // Obligatoire si Physique
+  registreCom    String? // Obligatoire si Morale
+
+  // Localisation & Visite DSA
+  wilaya    String // Code ONS (ex: "14")
+  commune   String
+  lieuDit   String // Précision pour la visite de terrain
+  latitude  Float?
+  longitude Float?
+
+  // État du Dossier
+  statut String @default("DEPOT_DSA")
+  // Workflow: DEPOT_DSA -> TRANSFERE_BADR -> APPROUVE / REJETE
+
+  // Relations
+  userId     String
+  user       User         @relation(fields: [userId], references: [id])
+  documents  Document[]
+  historique SuiviEtape[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("demande")
+}
+
+model Document {
+  id        String  @id @default(cuid())
+  nom       String // ex: "Acte de Propriété", "PV de Constat"
+  url       String // Chemin serveur ou URL Cloud
+  categorie String // "DSA" ou "BADR"
+  source    String  @default("DEMANDEUR") // "DEMANDEUR" ou "ADMINISTRATION"
+  estValide Boolean @default(false)
+
+  demandeId String
+  demande   Demande @relation(fields: [demandeId], references: [id], onDelete: Cascade)
+
+  @@map("document")
+}
+
+model SuiviEtape {
+  id          String   @id @default(cuid())
+  titre       String // ex: "Validation Technique", "Signature Contrat"
+  description String? // Commentaire de l'agent
+  agentRole   String // "AGENT_DSA" ou "AGENT_BADR"
+  dateAction  DateTime @default(now())
+
+  demandeId String
+  demande   Demande @relation(fields: [demandeId], references: [id], onDelete: Cascade)
+
+  @@map("suivi_etape")
+}
+
+// ==========================================
+// 3. TABLES TECHNIQUES (BETTER-AUTH)
+// ==========================================
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
