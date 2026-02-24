@@ -1,6 +1,6 @@
 import { prisma } from '@/db'
 import { createDemandeSchema } from '@/lib/demande-schema'
-import { authMiddleware } from '@/middleware/authMiddleware'
+import { authMiddleware, demandeaurMiddleware, dsaMiddleware } from '@/middleware/authMiddleware'
 import { createServerFn } from '@tanstack/react-start'
 import z from 'zod'
 
@@ -30,21 +30,25 @@ export const createDemande = createServerFn({ method: 'POST' })
   })
 
 export const getDemandeById = createServerFn({ method: 'GET' })
-  .middleware([authMiddleware])
+  .middleware([demandeaurMiddleware])
   .inputValidator(z.string())
   .handler(async ({ data: id, context }) => {
     const demande = await prisma.demande.findUnique({
       where: { id },
-      include: { user:true,historique: true, documents: true },
+      include: { user: true, historique: true, documents: true },
     })
-    if (demande?.userId !== context.user.id && context.user.role !== 'ADMIN') {
+    if (
+      demande?.userId !== context.user.id &&
+      context.user.typeRole !== 'DEMANDEUR' &&
+      context.user.role !== 'USER'
+    ) {
       throw new Error('Accès refusé')
     }
     return demande
   })
 
 export const getDemandeByReference = createServerFn({ method: 'GET' })
-  .middleware([authMiddleware])
+  .middleware([dsaMiddleware])
   .inputValidator(z.string())
   .handler(async ({ data: reference, context }) => {
     const demande = await prisma.demande.findUnique({

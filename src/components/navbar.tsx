@@ -5,6 +5,8 @@ import { NavMenu } from '@/components/nav-menu'
 import { NavigationSheet } from '@/components/navigation-sheet'
 import { Link } from '@tanstack/react-router'
 
+
+
 const Navbar = () => {
   return (
     <nav className="h-16 border-b bg-background">
@@ -19,6 +21,7 @@ const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-3">
+         
           <Link to="/login">
             <Button className="hidden sm:inline-flex" variant="outline">
               Connection

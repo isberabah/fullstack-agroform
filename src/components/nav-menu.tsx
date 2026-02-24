@@ -1,12 +1,12 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps } from 'react'
 import {
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
   navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
-import { Link } from "@tanstack/react-router";
+} from '@/components/ui/navigation-menu'
+import { Link } from '@tanstack/react-router'
 
 export const NavMenu = (props: ComponentProps<typeof NavigationMenu>) => (
   <NavigationMenu {...props}>
@@ -28,9 +28,9 @@ export const NavMenu = (props: ComponentProps<typeof NavigationMenu>) => (
       </NavigationMenuItem>
       <NavigationMenuItem>
         <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-          <Link to="/dashboard">Tableu de bord</Link>
+          <Link to="/">Contatct</Link>
         </NavigationMenuLink>
       </NavigationMenuItem>
     </NavigationMenuList>
   </NavigationMenu>
-);
+)

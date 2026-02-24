@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DemoTableRouteImport } from './routes/demo/table'
@@ -27,15 +28,20 @@ import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as DashboardDsaTraitementIdRouteImport } from './routes/dashboard/dsa/traitement/$id'
 import { Route as DashboardBadrEtudeIdRouteImport } from './routes/dashboard/badr/etude/$id'
 
+const DashboardRouteRoute = DashboardRouteRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
-  id: '/dashboard/',
-  path: '/dashboard/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => DashboardRouteRoute,
 } as any)
 const DemoTableRoute = DemoTableRouteImport.update({
   id: '/demo/table',
@@ -63,19 +69,19 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardDsaIndexRoute = DashboardDsaIndexRouteImport.update({
-  id: '/dashboard/dsa/',
-  path: '/dashboard/dsa/',
-  getParentRoute: () => rootRouteImport,
+  id: '/dsa/',
+  path: '/dsa/',
+  getParentRoute: () => DashboardRouteRoute,
 } as any)
 const DashboardDemandeurIndexRoute = DashboardDemandeurIndexRouteImport.update({
-  id: '/dashboard/demandeur/',
-  path: '/dashboard/demandeur/',
-  getParentRoute: () => rootRouteImport,
+  id: '/demandeur/',
+  path: '/demandeur/',
+  getParentRoute: () => DashboardRouteRoute,
 } as any)
 const DashboardBadrIndexRoute = DashboardBadrIndexRouteImport.update({
-  id: '/dashboard/badr/',
-  path: '/dashboard/badr/',
-  getParentRoute: () => rootRouteImport,
+  id: '/badr/',
+  path: '/badr/',
+  getParentRoute: () => DashboardRouteRoute,
 } as any)
 const DemoFormSimpleRoute = DemoFormSimpleRouteImport.update({
   id: '/demo/form/simple',
@@ -88,15 +94,15 @@ const DemoFormAddressRoute = DemoFormAddressRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardSuiviIdRoute = DashboardSuiviIdRouteImport.update({
-  id: '/dashboard/suivi/$id',
-  path: '/dashboard/suivi/$id',
-  getParentRoute: () => rootRouteImport,
+  id: '/suivi/$id',
+  path: '/suivi/$id',
+  getParentRoute: () => DashboardRouteRoute,
 } as any)
 const DashboardDemandesNouvelleRoute =
   DashboardDemandesNouvelleRouteImport.update({
-    id: '/dashboard/demandes/nouvelle',
-    path: '/dashboard/demandes/nouvelle',
-    getParentRoute: () => rootRouteImport,
+    id: '/demandes/nouvelle',
+    path: '/demandes/nouvelle',
+    getParentRoute: () => DashboardRouteRoute,
   } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
@@ -105,18 +111,19 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
 } as any)
 const DashboardDsaTraitementIdRoute =
   DashboardDsaTraitementIdRouteImport.update({
-    id: '/dashboard/dsa/traitement/$id',
-    path: '/dashboard/dsa/traitement/$id',
-    getParentRoute: () => rootRouteImport,
+    id: '/dsa/traitement/$id',
+    path: '/dsa/traitement/$id',
+    getParentRoute: () => DashboardRouteRoute,
   } as any)
 const DashboardBadrEtudeIdRoute = DashboardBadrEtudeIdRouteImport.update({
-  id: '/dashboard/badr/etude/$id',
-  path: '/dashboard/badr/etude/$id',
-  getParentRoute: () => rootRouteImport,
+  id: '/badr/etude/$id',
+  path: '/badr/etude/$id',
+  getParentRoute: () => DashboardRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRouteRouteWithChildren
   '/login': typeof AuthLoginRoute
   '/signup': typeof AuthSignupRoute
   '/demo/better-auth': typeof DemoBetterAuthRoute
@@ -156,6 +163,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dashboard': typeof DashboardRouteRouteWithChildren
   '/_auth/login': typeof AuthLoginRoute
   '/_auth/signup': typeof AuthSignupRoute
   '/demo/better-auth': typeof DemoBetterAuthRoute
@@ -177,6 +185,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/dashboard'
     | '/login'
     | '/signup'
     | '/demo/better-auth'
@@ -215,6 +224,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/dashboard'
     | '/_auth/login'
     | '/_auth/signup'
     | '/demo/better-auth'
@@ -235,26 +245,26 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DashboardRouteRoute: typeof DashboardRouteRouteWithChildren
   AuthLoginRoute: typeof AuthLoginRoute
   AuthSignupRoute: typeof AuthSignupRoute
   DemoBetterAuthRoute: typeof DemoBetterAuthRoute
   DemoPrismaRoute: typeof DemoPrismaRoute
   DemoTableRoute: typeof DemoTableRoute
-  DashboardIndexRoute: typeof DashboardIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
-  DashboardDemandesNouvelleRoute: typeof DashboardDemandesNouvelleRoute
-  DashboardSuiviIdRoute: typeof DashboardSuiviIdRoute
   DemoFormAddressRoute: typeof DemoFormAddressRoute
   DemoFormSimpleRoute: typeof DemoFormSimpleRoute
-  DashboardBadrIndexRoute: typeof DashboardBadrIndexRoute
-  DashboardDemandeurIndexRoute: typeof DashboardDemandeurIndexRoute
-  DashboardDsaIndexRoute: typeof DashboardDsaIndexRoute
-  DashboardBadrEtudeIdRoute: typeof DashboardBadrEtudeIdRoute
-  DashboardDsaTraitementIdRoute: typeof DashboardDsaTraitementIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -264,10 +274,10 @@ declare module '@tanstack/react-router' {
     }
     '/dashboard/': {
       id: '/dashboard/'
-      path: '/dashboard'
+      path: '/'
       fullPath: '/dashboard/'
       preLoaderRoute: typeof DashboardIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DashboardRouteRoute
     }
     '/demo/table': {
       id: '/demo/table'
@@ -306,24 +316,24 @@ declare module '@tanstack/react-router' {
     }
     '/dashboard/dsa/': {
       id: '/dashboard/dsa/'
-      path: '/dashboard/dsa'
+      path: '/dsa'
       fullPath: '/dashboard/dsa/'
       preLoaderRoute: typeof DashboardDsaIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DashboardRouteRoute
     }
     '/dashboard/demandeur/': {
       id: '/dashboard/demandeur/'
-      path: '/dashboard/demandeur'
+      path: '/demandeur'
       fullPath: '/dashboard/demandeur/'
       preLoaderRoute: typeof DashboardDemandeurIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DashboardRouteRoute
     }
     '/dashboard/badr/': {
       id: '/dashboard/badr/'
-      path: '/dashboard/badr'
+      path: '/badr'
       fullPath: '/dashboard/badr/'
       preLoaderRoute: typeof DashboardBadrIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DashboardRouteRoute
     }
     '/demo/form/simple': {
       id: '/demo/form/simple'
@@ -341,17 +351,17 @@ declare module '@tanstack/react-router' {
     }
     '/dashboard/suivi/$id': {
       id: '/dashboard/suivi/$id'
-      path: '/dashboard/suivi/$id'
+      path: '/suivi/$id'
       fullPath: '/dashboard/suivi/$id'
       preLoaderRoute: typeof DashboardSuiviIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DashboardRouteRoute
     }
     '/dashboard/demandes/nouvelle': {
       id: '/dashboard/demandes/nouvelle'
-      path: '/dashboard/demandes/nouvelle'
+      path: '/demandes/nouvelle'
       fullPath: '/dashboard/demandes/nouvelle'
       preLoaderRoute: typeof DashboardDemandesNouvelleRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DashboardRouteRoute
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -362,39 +372,58 @@ declare module '@tanstack/react-router' {
     }
     '/dashboard/dsa/traitement/$id': {
       id: '/dashboard/dsa/traitement/$id'
-      path: '/dashboard/dsa/traitement/$id'
+      path: '/dsa/traitement/$id'
       fullPath: '/dashboard/dsa/traitement/$id'
       preLoaderRoute: typeof DashboardDsaTraitementIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DashboardRouteRoute
     }
     '/dashboard/badr/etude/$id': {
       id: '/dashboard/badr/etude/$id'
-      path: '/dashboard/badr/etude/$id'
+      path: '/badr/etude/$id'
       fullPath: '/dashboard/badr/etude/$id'
       preLoaderRoute: typeof DashboardBadrEtudeIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DashboardRouteRoute
     }
   }
 }
 
-const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AuthLoginRoute: AuthLoginRoute,
-  AuthSignupRoute: AuthSignupRoute,
-  DemoBetterAuthRoute: DemoBetterAuthRoute,
-  DemoPrismaRoute: DemoPrismaRoute,
-  DemoTableRoute: DemoTableRoute,
+interface DashboardRouteRouteChildren {
+  DashboardIndexRoute: typeof DashboardIndexRoute
+  DashboardDemandesNouvelleRoute: typeof DashboardDemandesNouvelleRoute
+  DashboardSuiviIdRoute: typeof DashboardSuiviIdRoute
+  DashboardBadrIndexRoute: typeof DashboardBadrIndexRoute
+  DashboardDemandeurIndexRoute: typeof DashboardDemandeurIndexRoute
+  DashboardDsaIndexRoute: typeof DashboardDsaIndexRoute
+  DashboardBadrEtudeIdRoute: typeof DashboardBadrEtudeIdRoute
+  DashboardDsaTraitementIdRoute: typeof DashboardDsaTraitementIdRoute
+}
+
+const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardIndexRoute: DashboardIndexRoute,
-  ApiAuthSplatRoute: ApiAuthSplatRoute,
   DashboardDemandesNouvelleRoute: DashboardDemandesNouvelleRoute,
   DashboardSuiviIdRoute: DashboardSuiviIdRoute,
-  DemoFormAddressRoute: DemoFormAddressRoute,
-  DemoFormSimpleRoute: DemoFormSimpleRoute,
   DashboardBadrIndexRoute: DashboardBadrIndexRoute,
   DashboardDemandeurIndexRoute: DashboardDemandeurIndexRoute,
   DashboardDsaIndexRoute: DashboardDsaIndexRoute,
   DashboardBadrEtudeIdRoute: DashboardBadrEtudeIdRoute,
   DashboardDsaTraitementIdRoute: DashboardDsaTraitementIdRoute,
+}
+
+const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(
+  DashboardRouteRouteChildren,
+)
+
+const rootRouteChildren: RootRouteChildren = {
+  IndexRoute: IndexRoute,
+  DashboardRouteRoute: DashboardRouteRouteWithChildren,
+  AuthLoginRoute: AuthLoginRoute,
+  AuthSignupRoute: AuthSignupRoute,
+  DemoBetterAuthRoute: DemoBetterAuthRoute,
+  DemoPrismaRoute: DemoPrismaRoute,
+  DemoTableRoute: DemoTableRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  DemoFormAddressRoute: DemoFormAddressRoute,
+  DemoFormSimpleRoute: DemoFormSimpleRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -54,6 +54,7 @@ export function LoginForm() {
               toast.success(
                 'Connexion réussie ! Bienvenue sur le portail MADR.',
               )
+              
             },
             onError: (ctx) => {
               toast.error(ctx.error.message || 'Erreur lors de la connexion')

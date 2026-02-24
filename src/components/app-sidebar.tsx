@@ -25,10 +25,18 @@ import { authClient } from '@/lib/auth-client' // Votre client Better-Auth
 
 // Menus configurés par Rôle
 const NAVIGATION = {
+  SUPERADMIN: [
+    { title: 'Tableau de Bord', url: '/dashboard', icon: LayoutDashboard },
+  ],
+
   DEMANDEUR: [
     { title: 'Tableau de Bord', url: '/dashboard', icon: LayoutDashboard },
-    { title: 'Nouvelle Demande', url: '/dashboard/demande', icon: PlusCircle },
-    { title: 'Mes Suivis', url: '/dashboard/agriculteur', icon: ClipboardList },
+    {
+      title: 'Nouvelle Demande',
+      url: '/dashboard/demandes/nouvelle',
+      icon: PlusCircle,
+    },
+    { title: 'Mes Suivis', url: '/dashboard/demandeur/', icon: ClipboardList },
   ],
   AGENT_DSA: [
     { title: 'Dossiers Wilaya', url: '/dashboard/dsa', icon: Search },

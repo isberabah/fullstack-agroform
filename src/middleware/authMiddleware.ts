@@ -44,8 +44,21 @@ export const dsaMiddleware = createMiddleware()
 export const badrMiddleware = createMiddleware()
   .middleware([authMiddleware])
   .server(async ({ next, context }) => {
-    if (context.user.typeRole !== 'AGENT_BADR' && context.user.role !== 'ADMIN') {
+    if (
+      context.user.typeRole !== 'AGENT_BADR' &&
+      context.user.role !== 'ADMIN'
+    ) {
       throw new Error('Accès refusé : Réservé aux agents de la BADR')
+    }
+    return next()
+  })
+
+// Middleware pour les demandeurs de crédit
+export const demandeaurMiddleware = createMiddleware()
+  .middleware([authMiddleware]) // On vérifie d'abord l'auth
+  .server(async ({ next, context }) => {
+    if (context.user.typeRole !== 'DEMANDEUR' && context.user.role !== 'USER') {
+      throw new Error('Accès refusé : Réservé aux demandeurs de crédit')
     }
     return next()
   })
