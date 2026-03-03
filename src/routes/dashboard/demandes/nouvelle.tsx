@@ -1,4 +1,4 @@
-import { DemandeForm } from '@/components/forms/demande-form'
+import { DemandeFormComponent } from '@/components/forms/create-dmd-frm'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/dashboard/demandes/nouvelle')({
@@ -7,8 +7,8 @@ export const Route = createFileRoute('/dashboard/demandes/nouvelle')({
 
 function RouteComponent() {
   return (
-    <div className="relative py-10 justify-center items-center h-screen max-w-5xl mx-auto">
-      <DemandeForm />
+    <div className="relative justify-center items-center h-screen max-w-full mx-auto">
+      <DemandeFormComponent />
     </div>
   )
 }

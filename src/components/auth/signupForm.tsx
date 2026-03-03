@@ -20,6 +20,15 @@ import {
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 import { authClient } from '@/lib/auth-client'
+import { Label } from '../ui/label'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../ui/select'
+import { WILAYAS_ALGERIE } from '@/lib/constants/localisations'
 
 const formSchema = z.object({
   name: z.string().min(1, 'Le nom est requis'),
@@ -154,30 +163,34 @@ export function SignUpForm({ defaultValues, className }: SignUpFormProps = {}) {
             )}
           />
 
-          <form.Field
-            name="wilaya"
-            children={(field) => (
-              <Field>
-                <FieldLabel htmlFor="wilaya">Wilaya</FieldLabel>
-                <Input
-                  id="wilaya"
-                  type="text"
-                  placeholder="Enter wilaya..."
-                  value={field.state.value || ''}
-                  onChange={(e) => field.handleChange(e.target.value)}
-                  onBlur={field.handleBlur}
-                />
-                {field.state.meta.errors.length > 0 && (
-                  <p className="text-sm text-destructive">
-                    {typeof field.state.meta.errors[0] === 'string'
-                      ? field.state.meta.errors[0]
-                      : 'Please enter a valid wilaya'}
-                  </p>
-                )}
-                <FieldDescription>Min 10 chars</FieldDescription>
-              </Field>
+          <form.Field name="wilaya">
+            {(field) => (
+              <div className="space-y-2">
+                <Label>Wilaya</Label>
+                <Select
+                  value={field.state.value}
+                  onValueChange={(value) => {
+                    field.handleChange(value)
+                    field.handleBlur() // Mark as touched on change
+                  }}
+                >
+                  <SelectTrigger className="w-full">
+                    <SelectValue
+                      placeholder="Sélectionnez la wilaya"
+                      className="text-xl font-semibold"
+                    />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {WILAYAS_ALGERIE.map((w) => (
+                      <SelectItem key={w.code} value={w.nom_fr}>
+                        {w.code} - {w.nom_fr} - {w.nom_ar}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             )}
-          />
+          </form.Field>
 
           <form.Field
             name="phone"

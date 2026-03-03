@@ -26,7 +26,7 @@ function rootLayout() {
     <SidebarProvider>
       <AppSidebar user={user} />
       <main className="flex-1 overflow-y-auto">
-        <header className="flex h-14 items-center gap-4 border-b bg-background px-6">
+        <header className="flex h-16 items-center gap-4 border-b bg-background px-6">
           <SidebarTrigger />
           <div className="text-sm font-medium border-l pl-4 border-muted">
             Portail Crédit Agricole -{' '}

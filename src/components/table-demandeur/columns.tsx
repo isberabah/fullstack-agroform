@@ -1,7 +1,7 @@
 import type { ColumnDef } from '@tanstack/react-table'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {  FileText, Landmark, History } from 'lucide-react'
+import {  FileText, Landmark, History, Printer } from 'lucide-react'
 import { Link } from '@tanstack/react-router'
 import type { Prisma } from '@/generated/prisma/client' 
 
@@ -102,6 +102,18 @@ export const columns: ColumnDef<DemandeWithRelations>[] = [
           <Button variant="ghost" size="icon" asChild title="Suivi du dossier">
             <Link to="/dashboard/suivi/$id" params={{ id: d.id }}>
               <History className="size-4 text-muted-foreground" />
+            </Link>
+          </Button>
+          {/* Bouton uplouad doc pour demandeur */}
+          <Button
+            variant="ghost"
+            size="icon"
+            asChild
+            title="Télécharger les documents"
+          >
+            <Link to="/dashboard/demandeur/documents/$id" params={{ id: d.id }}>
+              <Printer className="size-4 text-muted-foreground" />
+              Télécharger les documents
             </Link>
           </Button>
 

@@ -24,6 +24,7 @@ function DSADashboard() {
   // Séparation locale pour les compteurs (Statistiques rapides)
   const enAttente = demandes.filter((d) => d.statut === 'DEPOT_DSA')
   const transmis = demandes.filter((d) => d.statut === 'TRANSFERE_BADR')
+  const rejetes = demandes.filter((d) => d.statut === 'REJETE') // Si besoin d'un onglet supplémentaire pour les rejetés
 
   return (
     <div className="p-8 space-y-8 max-w-7xl mx-auto">
@@ -86,9 +87,12 @@ function DSADashboard() {
           <TabsList className="bg-background border">
             <TabsTrigger value="all">Tous ({demandes.length})</TabsTrigger>
             <TabsTrigger value="pending">
-              En attente ({enAttente.length})
+              Attente ({enAttente.length})
             </TabsTrigger>
             <TabsTrigger value="sent">Transmis ({transmis.length})</TabsTrigger>
+            <TabsTrigger value="rejected">
+              Rejetés ({rejetes.length})
+            </TabsTrigger>
           </TabsList>
         </div>
 
@@ -102,6 +106,9 @@ function DSADashboard() {
 
         <TabsContent value="sent" className="mt-0">
           <DataTable columns={columns} data={transmis} />
+        </TabsContent>
+        <TabsContent value="rejected" className="mt-0">
+          <DataTable columns={columns} data={rejetes} />
         </TabsContent>
       </Tabs>
     </div>

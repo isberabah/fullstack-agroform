@@ -26,6 +26,8 @@ import { Route as DashboardSuiviIdRouteImport } from './routes/dashboard/suivi/$
 import { Route as DashboardDemandesNouvelleRouteImport } from './routes/dashboard/demandes/nouvelle'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as DashboardDsaTraitementIdRouteImport } from './routes/dashboard/dsa/traitement/$id'
+import { Route as DashboardDemandeurDocumentsRejeterRouteImport } from './routes/dashboard/demandeur/documents/rejeter'
+import { Route as DashboardDemandeurDocumentsIdRouteImport } from './routes/dashboard/demandeur/documents/$id'
 import { Route as DashboardBadrEtudeIdRouteImport } from './routes/dashboard/badr/etude/$id'
 
 const DashboardRouteRoute = DashboardRouteRouteImport.update({
@@ -115,6 +117,18 @@ const DashboardDsaTraitementIdRoute =
     path: '/dsa/traitement/$id',
     getParentRoute: () => DashboardRouteRoute,
   } as any)
+const DashboardDemandeurDocumentsRejeterRoute =
+  DashboardDemandeurDocumentsRejeterRouteImport.update({
+    id: '/demandeur/documents/rejeter',
+    path: '/demandeur/documents/rejeter',
+    getParentRoute: () => DashboardRouteRoute,
+  } as any)
+const DashboardDemandeurDocumentsIdRoute =
+  DashboardDemandeurDocumentsIdRouteImport.update({
+    id: '/demandeur/documents/$id',
+    path: '/demandeur/documents/$id',
+    getParentRoute: () => DashboardRouteRoute,
+  } as any)
 const DashboardBadrEtudeIdRoute = DashboardBadrEtudeIdRouteImport.update({
   id: '/badr/etude/$id',
   path: '/badr/etude/$id',
@@ -139,6 +153,8 @@ export interface FileRoutesByFullPath {
   '/dashboard/demandeur/': typeof DashboardDemandeurIndexRoute
   '/dashboard/dsa/': typeof DashboardDsaIndexRoute
   '/dashboard/badr/etude/$id': typeof DashboardBadrEtudeIdRoute
+  '/dashboard/demandeur/documents/$id': typeof DashboardDemandeurDocumentsIdRoute
+  '/dashboard/demandeur/documents/rejeter': typeof DashboardDemandeurDocumentsRejeterRoute
   '/dashboard/dsa/traitement/$id': typeof DashboardDsaTraitementIdRoute
 }
 export interface FileRoutesByTo {
@@ -158,6 +174,8 @@ export interface FileRoutesByTo {
   '/dashboard/demandeur': typeof DashboardDemandeurIndexRoute
   '/dashboard/dsa': typeof DashboardDsaIndexRoute
   '/dashboard/badr/etude/$id': typeof DashboardBadrEtudeIdRoute
+  '/dashboard/demandeur/documents/$id': typeof DashboardDemandeurDocumentsIdRoute
+  '/dashboard/demandeur/documents/rejeter': typeof DashboardDemandeurDocumentsRejeterRoute
   '/dashboard/dsa/traitement/$id': typeof DashboardDsaTraitementIdRoute
 }
 export interface FileRoutesById {
@@ -179,6 +197,8 @@ export interface FileRoutesById {
   '/dashboard/demandeur/': typeof DashboardDemandeurIndexRoute
   '/dashboard/dsa/': typeof DashboardDsaIndexRoute
   '/dashboard/badr/etude/$id': typeof DashboardBadrEtudeIdRoute
+  '/dashboard/demandeur/documents/$id': typeof DashboardDemandeurDocumentsIdRoute
+  '/dashboard/demandeur/documents/rejeter': typeof DashboardDemandeurDocumentsRejeterRoute
   '/dashboard/dsa/traitement/$id': typeof DashboardDsaTraitementIdRoute
 }
 export interface FileRouteTypes {
@@ -201,6 +221,8 @@ export interface FileRouteTypes {
     | '/dashboard/demandeur/'
     | '/dashboard/dsa/'
     | '/dashboard/badr/etude/$id'
+    | '/dashboard/demandeur/documents/$id'
+    | '/dashboard/demandeur/documents/rejeter'
     | '/dashboard/dsa/traitement/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -220,6 +242,8 @@ export interface FileRouteTypes {
     | '/dashboard/demandeur'
     | '/dashboard/dsa'
     | '/dashboard/badr/etude/$id'
+    | '/dashboard/demandeur/documents/$id'
+    | '/dashboard/demandeur/documents/rejeter'
     | '/dashboard/dsa/traitement/$id'
   id:
     | '__root__'
@@ -240,6 +264,8 @@ export interface FileRouteTypes {
     | '/dashboard/demandeur/'
     | '/dashboard/dsa/'
     | '/dashboard/badr/etude/$id'
+    | '/dashboard/demandeur/documents/$id'
+    | '/dashboard/demandeur/documents/rejeter'
     | '/dashboard/dsa/traitement/$id'
   fileRoutesById: FileRoutesById
 }
@@ -377,6 +403,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardDsaTraitementIdRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
+    '/dashboard/demandeur/documents/rejeter': {
+      id: '/dashboard/demandeur/documents/rejeter'
+      path: '/demandeur/documents/rejeter'
+      fullPath: '/dashboard/demandeur/documents/rejeter'
+      preLoaderRoute: typeof DashboardDemandeurDocumentsRejeterRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
+    '/dashboard/demandeur/documents/$id': {
+      id: '/dashboard/demandeur/documents/$id'
+      path: '/demandeur/documents/$id'
+      fullPath: '/dashboard/demandeur/documents/$id'
+      preLoaderRoute: typeof DashboardDemandeurDocumentsIdRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
     '/dashboard/badr/etude/$id': {
       id: '/dashboard/badr/etude/$id'
       path: '/badr/etude/$id'
@@ -395,6 +435,8 @@ interface DashboardRouteRouteChildren {
   DashboardDemandeurIndexRoute: typeof DashboardDemandeurIndexRoute
   DashboardDsaIndexRoute: typeof DashboardDsaIndexRoute
   DashboardBadrEtudeIdRoute: typeof DashboardBadrEtudeIdRoute
+  DashboardDemandeurDocumentsIdRoute: typeof DashboardDemandeurDocumentsIdRoute
+  DashboardDemandeurDocumentsRejeterRoute: typeof DashboardDemandeurDocumentsRejeterRoute
   DashboardDsaTraitementIdRoute: typeof DashboardDsaTraitementIdRoute
 }
 
@@ -406,6 +448,9 @@ const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardDemandeurIndexRoute: DashboardDemandeurIndexRoute,
   DashboardDsaIndexRoute: DashboardDsaIndexRoute,
   DashboardBadrEtudeIdRoute: DashboardBadrEtudeIdRoute,
+  DashboardDemandeurDocumentsIdRoute: DashboardDemandeurDocumentsIdRoute,
+  DashboardDemandeurDocumentsRejeterRoute:
+    DashboardDemandeurDocumentsRejeterRoute,
   DashboardDsaTraitementIdRoute: DashboardDsaTraitementIdRoute,
 }
 

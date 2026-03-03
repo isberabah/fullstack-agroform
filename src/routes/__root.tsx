@@ -7,6 +7,7 @@ import { Toaster } from 'sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
 
 export const Route = createRootRoute({
+  notFoundComponent: () => <div>Not Found</div>,
   head: () => ({
     meta: [
       {

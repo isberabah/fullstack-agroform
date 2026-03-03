@@ -14,6 +14,7 @@ export const createDemande = createServerFn({ method: 'POST' })
           ...data,
           userId: context.user.id,
           reference: `MADR-${data.wilaya}-${Date.now().toString().slice(-4)}`,
+          statut: 'DEPOT_DSA',
         },
       })
       // Historique initial

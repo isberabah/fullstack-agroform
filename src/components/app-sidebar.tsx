@@ -25,12 +25,12 @@ import { authClient } from '@/lib/auth-client' // Votre client Better-Auth
 
 // Menus configurés par Rôle
 const NAVIGATION = {
-  SUPERADMIN: [
-    { title: 'Tableau de Bord', url: '/dashboard', icon: LayoutDashboard },
-  ],
-
   DEMANDEUR: [
-    { title: 'Tableau de Bord', url: '/dashboard', icon: LayoutDashboard },
+    {
+      title: 'Tableau de Bord',
+      url: 'http://localhost:3000/dashboard/demandeur',
+      icon: LayoutDashboard,
+    },
     {
       title: 'Nouvelle Demande',
       url: '/dashboard/demandes/nouvelle',
@@ -43,6 +43,14 @@ const NAVIGATION = {
     {
       title: 'Constats Terrain',
       url: '/dashboard/dsa?statut=DEPOT_DSA',
+      icon: FileText,
+    },
+  ],
+  AGENT_BNEDER: [
+    { title: 'Dossiers Wilaya', url: '/dashboard/bneder', icon: Search },
+    {
+      title: 'Constats Terrain',
+      url: '/dashboard/bneder?statut=DEPOT_BNEDER',
       icon: FileText,
     },
   ],
@@ -64,11 +72,11 @@ export function AppSidebar({ user }: { user: any }) {
   return (
     <Sidebar collapsible="icon" className="border-r border-border bg-sidebar">
       <SidebarHeader className="p-4 border-b">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3  group-data-[collapsible=icon]:justify-center">
           <div className="bg-primary p-1.5 rounded-lg">
             <Landmark className="size-5 text-white" />
           </div>
-          <div className="flex flex-col truncate group-data-[collapsible=icon]:hidden">
+          <div className="flex flex-col truncate group-data-[collapsible=icon]:hidden ">
             <span className="font-bold text-sm">MADR Algérie</span>
             <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
               Portail Crédits

@@ -62,3 +62,49 @@ export const updateStatutDemande = createServerFn({ method: 'POST' })
       return updated
     })
   })
+
+// Action pour rejeter un document spécifique (ex: scan flou)
+export const rejeterDocumentAction = createServerFn({ method: 'POST' })
+  .middleware([dsaMiddleware])
+  .inputValidator(
+    z.object({ docId: z.string(), motif: z.string(), demandeId: z.string() }),
+  )
+  .handler(async ({ data, context }) => {
+    return await prisma.$transaction([
+      // 1. Invalidation du document
+      prisma.document.update({
+        where: { id: data.docId },
+        data: { estValide: false, source: 'DEMANDEUR' },
+      }),
+      // 2. Notification dans l'historique
+      prisma.suiviEtape.create({
+        data: {
+          demandeId: data.demandeId,
+          titre: 'Document Rejeté',
+          description: `Justificatif refusé : ${data.motif}`,
+          agentRole: context.user.role,
+        },
+      }),
+    ])
+  })
+
+// Action pour rejeter TOUTE la demande (Dossier refusé)
+export const rejeterDemande = createServerFn({ method: 'POST' })
+  .middleware([dsaMiddleware])
+  .inputValidator(z.object({ id: z.string(), note: z.string() }))
+  .handler(async ({ data, context }) => {
+    return await prisma.$transaction([
+      prisma.demande.update({
+        where: { id: data.id },
+        data: { statut: 'REJETE' },
+      }),
+      prisma.suiviEtape.create({
+        data: {
+          demandeId: data.id,
+          titre: 'Dossier Rejeté par la DSA',
+          description: data.note,
+          agentRole: context.user.role,
+        },
+      }),
+    ])
+  })

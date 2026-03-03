@@ -20,23 +20,22 @@ import {
 import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 import { authClient } from '@/lib/auth-client'
+import { useNavigate } from '@tanstack/react-router'
 
 const formSchema = z.object({
-
   email: z.string('Email invalide'),
-
   password: z
     .string()
     .min(8, 'Le mot de passe doit faire au moins 8 caractères'),
 })
 
 export function LoginForm() {
+      const navigate = useNavigate()
   // Form state management
   const form = useForm({
     defaultValues: {
       email: '',
       password: '',
- 
     },
 
     validators: {
@@ -54,7 +53,7 @@ export function LoginForm() {
               toast.success(
                 'Connexion réussie ! Bienvenue sur le portail MADR.',
               )
-              
+              navigate({ to: '/dashboard' })
             },
             onError: (ctx) => {
               toast.error(ctx.error.message || 'Erreur lors de la connexion')
