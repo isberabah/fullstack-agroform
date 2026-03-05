@@ -67,22 +67,28 @@ export const updateStatutDemande = createServerFn({ method: 'POST' })
 export const rejeterDocumentAction = createServerFn({ method: 'POST' })
   .middleware([dsaMiddleware])
   .inputValidator(
-    z.object({ docId: z.string(), motif: z.string(), demandeId: z.string() }),
+    z.object({
+      docId: z.string(),
+      motif: z.string(),
+      demandeId: z.string(),
+      JustificatifName: z.string(), // ex: "Scan de la carte d'identité" pour une meilleure traçabilité
+    }),
   )
   .handler(async ({ data, context }) => {
     return await prisma.$transaction([
       // 1. Invalidation du document
       prisma.document.update({
         where: { id: data.docId },
-        data: { estValide: false, source: 'DEMANDEUR' },
+        data: { estValide: false, source: context.user.typeRole }, // On précise que c'est la DSA qui a rejeté ce document
       }),
+
       // 2. Notification dans l'historique
       prisma.suiviEtape.create({
         data: {
           demandeId: data.demandeId,
           titre: 'Document Rejeté',
-          description: `Justificatif refusé : ${data.motif}`,
-          agentRole: context.user.role,
+          description: `Justificatif refusé : ${data.JustificatifName} ${data.motif}`,
+          agentRole: context.user.typeRole,
         },
       }),
     ])

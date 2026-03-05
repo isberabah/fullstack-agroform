@@ -13,7 +13,7 @@ export const getDemandeById = createServerFn({ method: 'GET' })
   .handler(async ({ data: id }) => {
     const data = await prisma.demande.findUnique({
       where: { id },
-      include: { user: true, documents: true, historique: true },
+      include: { user: true, documents: { where: { estValide: true } }, historique: true },
     })
     return data ?? []
   })
@@ -23,7 +23,7 @@ export const getDemandesDemandeurs = createServerFn({ method: 'GET' })
   .handler(async ({ context }) => {
     const data = await prisma.demande.findMany({
       where: { wilaya: context.user.wilaya, userId: context.user.id },
-      include: { user: true, documents: true, historique: true },
+      include: { user: true, documents: { where: { estValide: true } }, historique: true },
     })
 
     // ❌ Si vous oubliez cette ligne, le loader renvoie undefined

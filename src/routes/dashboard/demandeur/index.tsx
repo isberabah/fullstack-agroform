@@ -32,8 +32,11 @@ function AgriculteurDashboard() {
   const demandes = Route.useLoaderData() || []
 
   const documentsRejetes = demandes
-    .flatMap((d) => d.documents || [])
-    .filter((doc) => !doc.estValide && doc.source === 'DEMANDEUR')
+    .map((d) => d.documents || [])
+    .filter((doc) => !doc.map((d) => !d.estValide).includes(true)) // Filtrer les documents rejetés
+    .flat() // Aplatir le tableau
+  
+
   
   // 2. Affichage de l'alerte visuelle dans l'onglet "Mes Documents"
   
@@ -179,8 +182,16 @@ function AgriculteurDashboard() {
                     : 'border-l-primary',
                 )}
               >
+                {/*  Afficher une alerte visuelle en haut de la carte si des documents ont été rejetés pour ce dossier
+                 */}
                 <RejetAlert demande={demande} />
+
                 <CardHeader className="flex flex-row items-center justify-between border-b bg-slate-50/50">
+                  <Button asChild>
+                    <Link to="/dashboard/demandeur/documents/$id" params={{ id: demande.id }}>
+                      Ajouter Document
+                    </Link>
+                  </Button>
                   <div>
                     <CardTitle className="text-lg">
                       Dossier N° {demande.reference}
@@ -202,7 +213,6 @@ function AgriculteurDashboard() {
                     {demande.statut.replace('_', ' ')}
                   </Badge>
                 </CardHeader>
-
                 <CardContent className="pt-8 space-y-6">
                   {/* LOGIQUE CONDITIONNELLE : TIMELINE OU RAPPORT FINAL */}
                   {demande.statut === 'APPROUVE' ? (

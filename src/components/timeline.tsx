@@ -46,7 +46,7 @@ export function SuiviTimeline({ etapes }: TimelineProps) {
             </div>
             <div className="text-slate-500 text-sm">{etape.description}</div>
             <div className="mt-2 text-[10px] font-bold uppercase text-slate-400">
-              Validé par : {etape.agentRole.replace('_', ' ')}
+              Validé par : {etape.agentRole}
             </div>
           </div>
         </div>

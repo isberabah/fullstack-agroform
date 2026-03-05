@@ -1,4 +1,4 @@
-import React from 'react'
+
 import { getDocumentRejeter } from '@/data/documents_actions'
 import { createFileRoute } from '@tanstack/react-router'
 

@@ -120,6 +120,9 @@ export function AppSidebar({ user }: { user: any }) {
                 <span className="text-[10px] text-muted-foreground">
                   Wilaya {user?.wilaya}
                 </span>
+                <div className="text-[10px] text-muted-foreground">
+                  {user?.typeRole}
+                </div>
               </div>
             </div>
             <SidebarMenuButton
