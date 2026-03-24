@@ -1,5 +1,5 @@
 import { Moon, Sun } from 'lucide-react'
-import { useTheme } from './providers/theme-provider'
+import { useTheme } from '../providers/theme-provider' 
 
 export function ModeToggle() {
   const { theme, setTheme } = useTheme()

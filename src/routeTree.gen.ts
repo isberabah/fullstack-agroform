@@ -23,6 +23,7 @@ import { Route as DashboardBadrIndexRouteImport } from './routes/dashboard/badr/
 import { Route as DemoFormSimpleRouteImport } from './routes/demo/form.simple'
 import { Route as DemoFormAddressRouteImport } from './routes/demo/form.address'
 import { Route as DashboardSuiviIdRouteImport } from './routes/dashboard/suivi/$id'
+import { Route as DashboardDemandeurMesDemandesRouteImport } from './routes/dashboard/demandeur/mes-demandes'
 import { Route as DashboardDemandesNouvelleRouteImport } from './routes/dashboard/demandes/nouvelle'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as DashboardDsaTraitementIdRouteImport } from './routes/dashboard/dsa/traitement/$id'
@@ -100,6 +101,12 @@ const DashboardSuiviIdRoute = DashboardSuiviIdRouteImport.update({
   path: '/suivi/$id',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
+const DashboardDemandeurMesDemandesRoute =
+  DashboardDemandeurMesDemandesRouteImport.update({
+    id: '/demandeur/mes-demandes',
+    path: '/demandeur/mes-demandes',
+    getParentRoute: () => DashboardRouteRoute,
+  } as any)
 const DashboardDemandesNouvelleRoute =
   DashboardDemandesNouvelleRouteImport.update({
     id: '/demandes/nouvelle',
@@ -146,6 +153,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/': typeof DashboardIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/dashboard/demandes/nouvelle': typeof DashboardDemandesNouvelleRoute
+  '/dashboard/demandeur/mes-demandes': typeof DashboardDemandeurMesDemandesRoute
   '/dashboard/suivi/$id': typeof DashboardSuiviIdRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
@@ -167,6 +175,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/dashboard/demandes/nouvelle': typeof DashboardDemandesNouvelleRoute
+  '/dashboard/demandeur/mes-demandes': typeof DashboardDemandeurMesDemandesRoute
   '/dashboard/suivi/$id': typeof DashboardSuiviIdRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
@@ -190,6 +199,7 @@ export interface FileRoutesById {
   '/dashboard/': typeof DashboardIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/dashboard/demandes/nouvelle': typeof DashboardDemandesNouvelleRoute
+  '/dashboard/demandeur/mes-demandes': typeof DashboardDemandeurMesDemandesRoute
   '/dashboard/suivi/$id': typeof DashboardSuiviIdRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
@@ -214,6 +224,7 @@ export interface FileRouteTypes {
     | '/dashboard/'
     | '/api/auth/$'
     | '/dashboard/demandes/nouvelle'
+    | '/dashboard/demandeur/mes-demandes'
     | '/dashboard/suivi/$id'
     | '/demo/form/address'
     | '/demo/form/simple'
@@ -235,6 +246,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/api/auth/$'
     | '/dashboard/demandes/nouvelle'
+    | '/dashboard/demandeur/mes-demandes'
     | '/dashboard/suivi/$id'
     | '/demo/form/address'
     | '/demo/form/simple'
@@ -257,6 +269,7 @@ export interface FileRouteTypes {
     | '/dashboard/'
     | '/api/auth/$'
     | '/dashboard/demandes/nouvelle'
+    | '/dashboard/demandeur/mes-demandes'
     | '/dashboard/suivi/$id'
     | '/demo/form/address'
     | '/demo/form/simple'
@@ -382,6 +395,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardSuiviIdRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
+    '/dashboard/demandeur/mes-demandes': {
+      id: '/dashboard/demandeur/mes-demandes'
+      path: '/demandeur/mes-demandes'
+      fullPath: '/dashboard/demandeur/mes-demandes'
+      preLoaderRoute: typeof DashboardDemandeurMesDemandesRouteImport
+      parentRoute: typeof DashboardRouteRoute
+    }
     '/dashboard/demandes/nouvelle': {
       id: '/dashboard/demandes/nouvelle'
       path: '/demandes/nouvelle'
@@ -430,6 +450,7 @@ declare module '@tanstack/react-router' {
 interface DashboardRouteRouteChildren {
   DashboardIndexRoute: typeof DashboardIndexRoute
   DashboardDemandesNouvelleRoute: typeof DashboardDemandesNouvelleRoute
+  DashboardDemandeurMesDemandesRoute: typeof DashboardDemandeurMesDemandesRoute
   DashboardSuiviIdRoute: typeof DashboardSuiviIdRoute
   DashboardBadrIndexRoute: typeof DashboardBadrIndexRoute
   DashboardDemandeurIndexRoute: typeof DashboardDemandeurIndexRoute
@@ -443,6 +464,7 @@ interface DashboardRouteRouteChildren {
 const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardIndexRoute: DashboardIndexRoute,
   DashboardDemandesNouvelleRoute: DashboardDemandesNouvelleRoute,
+  DashboardDemandeurMesDemandesRoute: DashboardDemandeurMesDemandesRoute,
   DashboardSuiviIdRoute: DashboardSuiviIdRoute,
   DashboardBadrIndexRoute: DashboardBadrIndexRoute,
   DashboardDemandeurIndexRoute: DashboardDemandeurIndexRoute,

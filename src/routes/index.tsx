@@ -7,6 +7,7 @@ import { Link } from '@tanstack/react-router'
 
 import { getUserSession } from '@/data/getUserSission'
 import { createFileRoute } from '@tanstack/react-router'
+import { ModeToggle } from '@/lib/theme/mode-toggle'
 
 export const Route = createFileRoute('/')({
   loader: async () => {
@@ -51,8 +52,8 @@ function App() {
             </>
           )}
 
-          <Button size="icon" variant="outline">
-            <SunIcon />
+          <Button size="icon" variant="outline" asChild>
+            <ModeToggle />
           </Button>
 
           {/* Mobile Menu */}

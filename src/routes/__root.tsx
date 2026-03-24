@@ -5,9 +5,12 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import appCss from '../styles.css?url'
 import { Toaster } from 'sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
+import { getThemeServerFn } from '@/lib/theme/theme'
+import { ThemeProvider } from '@/lib/providers/theme-provider'
 
 export const Route = createRootRoute({
   notFoundComponent: () => <div>Not Found</div>,
+  loader: () => getThemeServerFn(),
   head: () => ({
     meta: [
       {
@@ -32,13 +35,16 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const theme = Route.useLoaderData()
   return (
-    <html lang="en">
+    <html className={theme} lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body>
-        <TooltipProvider>{children}</TooltipProvider>
+        <ThemeProvider theme={theme}>
+          <TooltipProvider>{children}</TooltipProvider>
+        </ThemeProvider>
         <Toaster />
         <TanStackDevtools
           config={{

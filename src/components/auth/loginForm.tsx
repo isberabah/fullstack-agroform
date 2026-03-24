@@ -106,6 +106,7 @@ export function LoginForm() {
                   value={field.state.value || ''}
                   onChange={(e) => field.handleChange(e.target.value)}
                   onBlur={field.handleBlur}
+                  required
                 />
                 {field.state.meta.errors.length > 0 && (
                   <p className="text-sm text-destructive">
@@ -128,7 +129,7 @@ export function LoginForm() {
                     href="/forgot-password"
                     className="text-sm text-primary hover:underline"
                   >
-                    Forgot password?
+                    Mot de passe oublié?
                   </a>
                 </div>
                 <div className="relative">
